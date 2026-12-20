@@ -1,0 +1,16 @@
+description: Streaming tool response regression checks
+providers:
+  - id: file://fixture-provider.cjs
+prompts:
+  - "{{scenario}}"
+tests:
+  - vars:
+      scenario: valid
+    assert:
+      - type: javascript
+        value: file://assert-trace.cjs
+  - vars:
+      scenario: incomplete
+    assert:
+      - type: javascript
+        value: file://assert-trace.cjs
